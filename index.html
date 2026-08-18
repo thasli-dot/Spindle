@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Spindle — AI-Powered Design-to-Production Platform</title>
+  <meta name="description" content="Spindle turns fashion ideas, references, fabrics and sketches into structured, feasibility-checked, production-ready designs."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#100f0e;
+      --bg2:#171412;
+      --paper:#f4eee5;
+      --paper2:#ebe2d6;
+      --ink:#171310;
+      --ivory:#f8f2e9;
+      --muted:#b9afa0;
+      --gold:#d3ad58;
+      --gold2:#b88d34;
+      --burg:#6e2339;
+      --wine:#31131e;
+      --sage:#738272;
+      --line:rgba(255,255,255,.12);
+      --shadow:0 22px 60px rgba(21,14,8,.16);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ivory);font-family:"DM Sans",sans-serif;line-height:1.55;overflow-x:hidden}
+    img{display:block;width:100%}
+    a{text-decoration:none;color:inherit}
+    button{font:inherit}
+    .container{width:min(1180px,calc(100% - 40px));margin:auto}
+    .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+    .serif,h1,h2,h3{font-family:"Cormorant Garamond",serif}
+    .reveal{opacity:0;transform:translateY(24px);transition:.75s ease}
+    .reveal.in{opacity:1;transform:none}
+
+    /* NAV */
+    nav{position:fixed;inset:0 0 auto;z-index:50;padding:18px 0;background:linear-gradient(180deg,rgba(16,15,14,.92),rgba(16,15,14,.15),transparent);backdrop-filter:blur(2px)}
+    nav .container{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:11px}
+    .brand-mark{width:34px;height:34px;position:relative}
+    .brand-mark svg{width:100%;height:100%}
+    .brand-name{position:relative;display:inline-block;font:600 30px/.9 "Cormorant Garamond",serif;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(105deg,#f4e3b9 4%,#d3ad58 48%,#f0d796 78%,#b88d34);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 8px 26px rgba(211,173,88,.12)}
+    .brand-name::after{content:"";position:absolute;left:1px;right:4px;bottom:-7px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.75}
+    .navlinks{display:flex;gap:28px;font-size:13px;color:#e2d8cc}
+    .navlinks a{opacity:.82}
+    .navlinks a:hover{opacity:1;color:var(--gold)}
+    .btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gold);padding:13px 20px;text-transform:uppercase;letter-spacing:.11em;font-size:11px;font-weight:600;transition:.25s}
+    .btn.primary{background:var(--gold);color:#1a130b}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(211,173,88,.18)}
+
+    /* HERO */
+    .hero{min-height:100svh;position:relative;display:flex;align-items:center;overflow:hidden;padding:120px 0 72px}
+    .hero-image{position:absolute;inset:0 0 0 40%;background:
+      linear-gradient(90deg,var(--bg) 0%,rgba(16,15,14,.97) 11%,rgba(16,15,14,.4) 47%,transparent 70%),
+      linear-gradient(0deg,var(--bg) 0%,transparent 26%),
+      url("assets/hero-material-world.webp") center/cover no-repeat}
+    .hero-image::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 35%,rgba(211,173,88,.12),transparent 34%)}
+    .hero-copy{position:relative;z-index:2;max-width:650px}
+    .hero h1{font-size:clamp(58px,7.8vw,98px);line-height:.91;letter-spacing:-.035em;margin:16px 0 24px}
+    .hero h1 em{font-style:italic;color:var(--gold)}
+    .hero-lead{font-size:18px;color:#d8cec1;max-width:595px;margin:0 0 30px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-proof{display:flex;gap:18px;flex-wrap:wrap;margin-top:40px;color:#d8cec2;font-size:12px}
+    .proof{display:flex;align-items:center;gap:9px}
+    .proof-icon{width:31px;height:31px;border:1px solid rgba(211,173,88,.5);border-radius:50%;display:grid;place-items:center;color:var(--gold)}
+    .hero-tag{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid rgba(211,173,88,.28);background:rgba(20,17,14,.45);font-size:11px;color:#e4d9cb}
+
+    /* COMMON */
+    section{padding:112px 0}
+    .paper{background:var(--paper);color:var(--ink)}
+    .paper .eyebrow{color:#806323}
+    .section-head{display:flex;justify-content:space-between;gap:44px;align-items:end;margin-bottom:50px}
+    .section-head h2{font-size:clamp(42px,5vw,66px);line-height:.98;margin:8px 0 0;letter-spacing:-.025em;max-width:760px}
+    .section-head p{max-width:420px;color:#746a5d;margin:0}
+    .dark-head p{color:var(--muted)}
+
+    /* WORKFLOW */
+    .workflow{padding:90px 0}
+    .workflow-title{text-align:center;margin-bottom:42px}
+    .workflow-title h2{font-size:clamp(38px,4.4vw,58px);margin:8px 0 0}
+    .steps{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+    .step{position:relative;background:#fbf8f2;border:1px solid #ded5c7;padding:18px;min-height:290px;box-shadow:0 10px 28px rgba(53,38,22,.06)}
+    .step-top{display:flex;align-items:center;gap:9px}
+    .step-no{font-size:11px;color:#8d6b2f}
+    .step h3{font-family:"DM Sans",sans-serif;font-size:15px;margin:0;font-weight:600}
+    .step p{font-size:11px;color:#696158;margin:8px 0 16px;min-height:48px}
+    .step-figure{height:145px;border-radius:14px;background:linear-gradient(145deg,#eee5d8,#fff);display:grid;place-items:center;position:relative;overflow:hidden}
+    .step-figure svg{width:86%;height:86%}
+    .step:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;color:#a67c2f;font-size:21px;z-index:3}
+
+    /* SPARK / JOURNEY */
+    .spark-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+    .photo-card{overflow:hidden;border-radius:20px;box-shadow:var(--shadow);background:#ddd}
+    .photo-card img{height:100%;object-fit:cover}
+    .spark-copy{padding:10px 0 8px}
+    .input-pills{display:flex;gap:8px;flex-wrap:wrap;margin:23px 0 30px}
+    .input-pills span{border:1px solid #cbbda8;border-radius:999px;padding:8px 13px;font-size:11px;background:#f9f5ee}
+    .mini-story{border-left:2px solid var(--gold2);padding-left:18px;color:#5f574d}
+    .mini-story strong{color:#1a1714}
+    .transform-card{margin-top:22px;display:grid;grid-template-columns:1fr 54px 1fr;align-items:center;background:#fff;border:1px solid #ddd2c2;padding:14px;border-radius:18px}
+    .transform-card img{border-radius:12px;height:210px;object-fit:cover}
+    .transform-arrow{text-align:center;font-size:30px;color:#9a7124}
+    .small-note{font-size:11px;color:#73695e;margin-top:12px}
+
+    /* AI WORKFLOW */
+    .intelligence{background:linear-gradient(180deg,#161311,#100f0e)}
+    .intel-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center}
+    .laptop-visual{border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 70px rgba(0,0,0,.35)}
+    .laptop-visual img{aspect-ratio:1.35/1;object-fit:cover}
+    .intel-stack{display:grid;gap:12px}
+    .intel-card{border:1px solid var(--line);padding:18px;background:rgba(255,255,255,.025)}
+    .intel-card small{color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+    .intel-card h3{font-size:27px;margin:4px 0 5px}
+    .intel-card p{font-size:12px;color:#bfb5a7;margin:0}
+    .state-line{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin-top:12px}
+
+    /* FEASIBILITY */
+    .feas-grid{display:grid;grid-template-columns:1fr .9fr;gap:34px;align-items:center}
+    .feas-image{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:#e8dfd1}
+    .feas-image img{aspect-ratio:1.25/1;object-fit:cover}
+    .checks{display:grid;gap:12px}
+    .check-card{display:grid;grid-template-columns:42px 1fr;gap:12px;padding:15px;border:1px solid #d9cec0;background:#faf7f1}
+    .check-badge{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#efe7db;color:#81611e;font-weight:700}
+    .check-card h3{font-family:"DM Sans",sans-serif;font-size:14px;margin:0 0 5px}
+    .check-card p{font-size:12px;color:#71685e;margin:0}
+    .statement{margin-top:18px;padding:20px;border-left:3px solid var(--gold2);font:500 28px/1.18 "Cormorant Garamond",serif}
+
+    /* PRODUCTION */
+    .prod-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+    .prod-image{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+    .prod-image img{aspect-ratio:1.25/1;object-fit:cover}
+    .prod-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .prod-card{border:1px solid var(--line);padding:17px;background:rgba(255,255,255,.025)}
+    .prod-card span{color:var(--gold);font-size:20px}
+    .prod-card h3{font-family:"DM Sans",sans-serif;font-size:14px;margin:8px 0 5px}
+    .prod-card p{font-size:11px;color:#aea397;margin:0}
+
+    /* VARIETY */
+    .variety-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+    .look{position:relative;height:380px;overflow:hidden;background:#ddd}
+    .look img{width:100%;height:100%;object-fit:cover;transition:.5s}
+    .look:hover img{transform:scale(1.035)}
+    .look::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,12,9,.72),transparent 45%)}
+    .look-label{position:absolute;z-index:2;bottom:14px;left:14px;right:14px;color:white}
+    .look-label small{font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+    .look-label h3{font-size:24px;margin:2px 0 0}
+
+    /* PORTFOLIO */
+    .portfolio{background:#eee5d9;color:#171310}
+    .portfolio-shell{display:grid;grid-template-columns:220px 1fr;gap:16px;background:#f8f3ec;border:1px solid #d9cebf;padding:16px;box-shadow:var(--shadow)}
+    .profile{background:#1a1714;color:white;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+    .profile .avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#6e2339,#c9a86a);margin-bottom:15px}
+    .profile h3{font-size:27px;margin:0 0 6px}
+    .profile p{font-size:11px;color:#c7bcaf}
+    .profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+    .profile-stats div{border-top:1px solid rgba(255,255,255,.15);padding-top:10px}
+    .profile-stats b{display:block;font-size:18px;color:var(--gold)}
+    .profile-stats span{font-size:9px;color:#aaa}
+    .portfolio-main{padding:7px}
+    .portfolio-top{display:flex;align-items:end;justify-content:space-between;margin-bottom:14px}
+    .portfolio-top h3{font-size:32px;margin:0}
+    .portfolio-top span{font-size:11px;color:#766c60}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .p-card{background:white;border:1px solid #e2d8cb;padding:8px}
+    .p-card img{height:210px;object-fit:cover}
+    .p-card h4{font-size:12px;margin:8px 0 2px}
+    .p-card p{font-size:10px;color:#786f64;margin:0}
+    .auto-note{margin-top:20px;text-align:center;font-size:12px;color:#6a6156}
+
+    /* FINAL */
+    .made-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:center}
+    .made-copy h2{font-size:clamp(48px,6vw,76px);line-height:.95;margin:8px 0 20px}
+    .made-copy p{color:#c2b8aa;max-width:460px}
+    .made-photo{border-radius:24px;overflow:hidden;box-shadow:0 28px 70px rgba(0,0,0,.35);border:1px solid var(--line)}
+    .made-photo img{aspect-ratio:1/1.03;object-fit:cover}
+    .closing-line{margin-top:24px;color:var(--gold);font:500 28px/1.15 "Cormorant Garamond",serif}
+
+    footer{padding:34px 0;border-top:1px solid var(--line);color:#8f8579;font-size:11px}
+    footer .container{display:flex;justify-content:space-between;gap:20px}
+
+    @media(max-width:1000px){
+      .navlinks{display:none}
+      .hero-image{left:20%;opacity:.72}
+      .steps{grid-template-columns:repeat(3,1fr)}
+      .step:nth-child(3)::after{display:none}
+      .intel-grid,.feas-grid,.prod-grid,.made-grid{grid-template-columns:1fr}
+      .variety-grid{grid-template-columns:repeat(3,1fr)}
+      .portfolio-shell{grid-template-columns:1fr}
+      .profile{display:grid;grid-template-columns:1fr auto;align-items:end}
+      .profile-stats{margin-top:0}
+    }
+    @media(max-width:680px){
+      .container{width:min(100% - 28px,1180px)}
+      section{padding:78px 0}
+      nav{padding:13px 0}
+      nav .btn{padding:10px 12px;font-size:9px}
+      .hero{min-height:94svh;padding-top:95px;align-items:end}
+      .hero-image{left:0;opacity:.52;background-position:60% center}
+      .hero h1{font-size:54px}
+      .hero-lead{font-size:15px}
+      .section-head{display:block}
+      .section-head p{margin-top:14px}
+      .steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+      .step{min-width:78vw;scroll-snap-align:start}
+      .step::after{display:none!important}
+      .spark-grid{grid-template-columns:1fr}
+      .transform-card{grid-template-columns:1fr}
+      .transform-arrow{transform:rotate(90deg)}
+      .variety-grid{display:flex;overflow-x:auto}
+      .look{min-width:73vw}
+      .portfolio-grid{grid-template-columns:1fr 1fr}
+      .p-card img{height:190px}
+      .prod-cards{grid-template-columns:1fr}
+      footer .container{display:block;text-align:center}
+      footer span{display:block;margin:5px}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="brand" href="#top" aria-label="Spindle home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M18 6h12l-2.8 7.2 4.5 4.6-4.5 4.5L30 30H18l2.8-7.7-4.5-4.5 4.5-4.6L18 6Z" stroke="#d3ad58" stroke-width="1.4"/>
+          <path d="M13 35c7-7 15-9 22-5M12 39c8-6 16-7 24-3" stroke="#d3ad58" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M11 12c6 0 9-2 12-5" stroke="#d3ad58" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-name">Spindle</span>
+    </a>
+    <div class="navlinks">
+      <a href="#workflow">How it works</a>
+      <a href="#intelligence">Why Spindle</a>
+      <a href="#feasibility">Feasibility</a>
+      <a href="#portfolio">Portfolio</a>
+    </div>
+    <a class="btn" href="#workflow">Explore Spindle</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-image"></div>
+  <div class="container">
+    <div class="hero-copy reveal">
+      <span class="hero-tag">✦ AI-Powered Design-to-Production Platform</span>
+      <h1>Imagine it. Design it.<br><em>Make it possible.</em></h1>
+      <p class="hero-lead">Start with a thought, sketch, fabric, photo or reference. Spindle turns creative direction into a structured, feasibility-checked design with the production intelligence to take it further.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#workflow">See how it works →</a>
+        <a class="btn" href="#feasibility">See what makes it different</a>
+      </div>
+      <div class="hero-proof">
+        <span class="proof"><b class="proof-icon">◇</b> Feasibility-first</span>
+        <span class="proof"><b class="proof-icon">⌁</b> Production intelligence</span>
+        <span class="proof"><b class="proof-icon">₹</b> Cost & material guidance</span>
+        <span class="proof"><b class="proof-icon">↗</b> Living portfolio</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="workflow paper" id="workflow">
+  <div class="container">
+    <div class="workflow-title reveal">
+      <span class="eyebrow">From idea to production</span>
+      <h2>One continuous workflow.</h2>
+    </div>
+
+    <div class="steps">
+      <article class="step reveal">
+        <div class="step-top"><span class="step-no">01</span><h3>Describe</h3></div>
+        <p>Share an idea, image, fabric, sketch or reference.</p>
+        <div class="step-figure">
+          <svg viewBox="0 0 150 120" fill="none">
+            <rect x="17" y="16" width="116" height="84" rx="10" stroke="#8b6b30" stroke-width="2"/>
+            <rect x="28" y="28" width="40" height="48" rx="5" fill="#dbc89f"/>
+            <path d="M36 64l10-12 8 8 8-12" stroke="#7b5b26" stroke-width="2"/>
+            <path d="M79 35h37M79 48h26M79 61h31" stroke="#9e8b70" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="113" cy="82" r="11" fill="#6e2339"/>
+            <path d="M108 82h10M113 77v10" stroke="white" stroke-width="2"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="step reveal">
+        <div class="step-top"><span class="step-no">02</span><h3>Generate</h3></div>
+        <p>Explore genuinely different garment directions.</p>
+        <div class="step-figure">
+          <svg viewBox="0 0 150 120" fill="none">
+            <path d="M38 28l11-7 9 7 6 19-8 6 7 44H33l7-44-8-6 6-19Z" fill="#dcc9b2" stroke="#8b6b30"/>
+            <path d="M71 28l11-7 9 7 6 19-8 6 7 44H66l7-44-8-6 6-19Z" fill="#c8d2c2" stroke="#8b6b30"/>
+            <path d="M104 28l11-7 9 7 6 19-8 6 7 44H99l7-44-8-6 6-19Z" fill="#c9b0b7" stroke="#8b6b30"/>
+            <path d="M17 60h12M136 60h-8" stroke="#6e2339" stroke-width="2"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="step reveal">
+        <div class="step-top"><span class="step-no">03</span><h3>Verify</h3></div>
+        <p>Check fabric, construction, technique and constraints.</p>
+        <div class="step-figure">
+          <svg viewBox="0 0 150 120" fill="none">
+            <path d="M57 18l18-8 18 8 5 26-9 5 8 52H53l8-52-9-5 5-26Z" fill="#ded1bd" stroke="#8b6b30"/>
+            <circle cx="60" cy="51" r="8" fill="#b44747"/>
+            <circle cx="87" cy="74" r="8" fill="#d9a439"/>
+            <circle cx="105" cy="38" r="8" fill="#6d9b74"/>
+            <path d="M60 51l-20 15M87 74l-13 19M105 38l18-14" stroke="#9e8b70"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="step reveal">
+        <div class="step-top"><span class="step-no">04</span><h3>Correct</h3></div>
+        <p>Resolve issues without losing the original design intent.</p>
+        <div class="step-figure">
+          <svg viewBox="0 0 150 120" fill="none">
+            <path d="M29 25l13-7 12 7 4 18-7 6 7 47H25l7-47-7-6 4-18Z" fill="#d6c3b9" stroke="#8b6b30"/>
+            <path d="M96 25l13-7 12 7 4 18-7 6 7 47H92l7-47-7-6 4-18Z" fill="#c5d0c2" stroke="#8b6b30"/>
+            <path d="M64 60h22" stroke="#6e2339" stroke-width="2"/>
+            <path d="M79 53l8 7-8 7" stroke="#6e2339" stroke-width="2"/>
+            <circle cx="108" cy="61" r="10" fill="#6f9a72"/>
+            <path d="M103 61l4 4 7-9" stroke="white" stroke-width="2"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="step reveal">
+        <div class="step-top"><span class="step-no">05</span><h3>Plan</h3></div>
+        <p>Understand materials, equipment, methods and cost.</p>
+        <div class="step-figure">
+          <svg viewBox="0 0 150 120" fill="none">
+            <rect x="26" y="21" width="98" height="77" rx="9" stroke="#8b6b30" stroke-width="2"/>
+            <rect x="38" y="34" width="28" height="22" rx="4" fill="#c7d0bd"/>
+            <rect x="73" y="34" width="18" height="22" rx="4" fill="#d7c6b7"/>
+            <rect x="98" y="34" width="14" height="22" rx="4" fill="#b7c6ce"/>
+            <path d="M38 68h74M38 79h56M38 90h68" stroke="#9e8b70" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="step reveal">
+        <div class="step-top"><span class="step-no">06</span><h3>Publish</h3></div>
+        <p>Your finished project becomes part of your portfolio.</p>
+        <div class="step-figure">
+          <svg viewBox="0 0 150 120" fill="none">
+            <rect x="23" y="18" width="104" height="84" rx="10" stroke="#8b6b30" stroke-width="2"/>
+            <rect x="35" y="31" width="42" height="55" rx="6" fill="#d0bdc1"/>
+            <path d="M45 38l11-6 10 6 4 13-6 5 5 24H42l5-24-6-5 4-13Z" fill="#6e2339" opacity=".7"/>
+            <path d="M89 38h24M89 51h17M89 64h21" stroke="#9e8b70" stroke-width="3" stroke-linecap="round"/>
+            <path d="M95 81h17" stroke="#6e2339" stroke-width="2"/>
+            <path d="M106 74l7 7-7 7" stroke="#6e2339" stroke-width="2"/>
+          </svg>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="paper">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Your creative spark can come from anywhere</span>
+        <h2>Start with whatever sparked the idea.</h2>
+      </div>
+      <p>A Pinterest find. A saree you already own. A rough sketch. A fabric you love. A photograph. Or simply a thought you have not drawn yet.</p>
+    </div>
+
+    <div class="spark-grid">
+      <div class="photo-card reveal">
+        <img src="assets/start-anywhere.webp" alt="Fashion moodboard with fabrics, sketches and reference images">
+      </div>
+      <div class="spark-copy reveal">
+        <span class="eyebrow">One example, not the limit</span>
+        <h3 style="font-size:42px;margin:7px 0 12px">A reference becomes a direction — not a copy.</h3>
+        <p style="color:#6b6258">Spindle can begin from visual inspiration, fabric, sketches or plain-language intent, then structure what matters before the design moves forward.</p>
+        <div class="input-pills">
+          <span>Prompt</span><span>Pinterest / reference</span><span>Photo</span><span>Sketch</span><span>Fabric</span><span>Existing garment</span>
+        </div>
+        <div class="mini-story"><strong>A design journey in practice:</strong> a designer photographs an iridescent fabric and asks for a premium asymmetric silhouette. The design is generated, understood as a garment, checked, refined and prepared for production.</div>
+        <div class="transform-card">
+          <img src="assets/fabric-to-gown.webp" style="object-position:left center" alt="Iridescent fabric inspiration">
+          <div class="transform-arrow">→</div>
+          <img src="assets/fabric-to-gown.webp" style="object-position:right center" alt="Finished asymmetric garment from fabric inspiration">
+        </div>
+        <p class="small-note">The transformation is only the first visible moment. Spindle keeps going after the image is generated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="intelligence" id="intelligence">
+  <div class="container">
+    <div class="section-head dark-head reveal">
+      <div>
+        <span class="eyebrow">More than prompting</span>
+        <h2>More than an image. A design Spindle understands.</h2>
+      </div>
+      <p>This is the only place on the page where the software itself takes centre stage: one persistent garment state, multiple AI-assisted decisions, and structured handoffs behind the visual.</p>
+    </div>
+
+    <div class="intel-grid">
+      <div class="laptop-visual reveal">
+        <img src="assets/spindle-ai-workflow.webp" alt="Designer using Spindle AI design workflow">
+      </div>
+      <div class="intel-stack reveal">
+        <div class="intel-card"><small>01 · Understand</small><h3>Design intent becomes structure.</h3><p>Silhouette, fabric, embellishment, construction and constraints are captured as a garment the system can reason about.</p><div class="state-line"></div></div>
+        <div class="intel-card"><small>02 · Explore</small><h3>AI assists. The designer decides.</h3><p>Spindle can surface different directions without turning the workflow into an endless prompt-and-regenerate loop.</p><div class="state-line"></div></div>
+        <div class="intel-card"><small>03 · Remember</small><h3>The design does not reset after every answer.</h3><p>Revisions, feasibility decisions and production context stay attached to the same design record as it evolves.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="feasibility">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">The part an image generator cannot finish</span>
+        <h2>Beautiful on screen. But can it be made?</h2>
+      </div>
+      <p>Spindle looks beyond appearance to whether the design can actually come together — before a beautiful concept turns into an expensive production mistake.</p>
+    </div>
+
+    <div class="feas-grid">
+      <div class="feas-image reveal">
+        <img src="assets/feasibility-check.webp" alt="AI-assisted feasibility comparison between original and improved casual garment design">
+      </div>
+      <div class="reveal">
+        <div class="checks">
+          <div class="check-card"><div class="check-badge">01</div><div><h3>Material behaviour</h3><p>Does the chosen fabric support the silhouette, drape, weight and embellishment?</p></div></div>
+          <div class="check-card"><div class="check-badge">02</div><div><h3>Construction</h3><p>Can the neckline, sleeve, seam and finishing choices be executed cleanly?</p></div></div>
+          <div class="check-card"><div class="check-badge">03</div><div><h3>Equipment & skill</h3><p>Does the method fit the tools and production reality of a small boutique?</p></div></div>
+          <div class="check-card"><div class="check-badge">04</div><div><h3>Correction, not rejection</h3><p>When something will not work, Spindle suggests a better path while preserving the original design intent.</p></div></div>
+        </div>
+        <div class="statement">Imagine it. <span style="color:#8c6b2e">Then make it work in your world.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head dark-head reveal">
+      <div>
+        <span class="eyebrow">Production intelligence</span>
+        <h2>Know what it takes to make it.</h2>
+      </div>
+      <p>The creative design becomes actionable: materials, method, equipment, cost context and production steps — without turning the page into a technical engineering tool.</p>
+    </div>
+
+    <div class="prod-grid">
+      <div class="prod-image reveal">
+        <img src="assets/production-planning.webp" alt="Fashion production planning with fabrics, patterns and materials">
+      </div>
+      <div class="prod-cards reveal">
+        <div class="prod-card"><span>◫</span><h3>Fabric & quantity</h3><p>Structured requirements rather than a vague “use around a few metres.”</p></div>
+        <div class="prod-card"><span>✂</span><h3>Construction method</h3><p>Techniques and finishing choices matched to the design.</p></div>
+        <div class="prod-card"><span>⚙</span><h3>Equipment</h3><p>What is practical for the designer's actual production setup.</p></div>
+        <div class="prod-card"><span>₹</span><h3>Cost context</h3><p>Materials, stitching, sourcing and market context in one place.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paper">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Create across categories</span>
+        <h2>Different ideas. Different aesthetics. The same path to production.</h2>
+      </div>
+      <p>Explore any aesthetic, silhouette or garment — beginning with a prompt, fabric, image, sketch or reference from anywhere. Spindle adapts the path to each designer's creative direction.</p>
+    </div>
+    <div class="variety-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="look reveal"><img src="assets/style-soft-set.webp" alt="Soft contemporary set"><div class="look-label"><small>Contemporary</small><h3>Soft set</h3></div></div>
+      <div class="look reveal"><img src="assets/style-peach.webp" alt="Peach casual wear"><div class="look-label"><small>Casual</small><h3>Everyday</h3></div></div>
+      <div class="look reveal"><img src="assets/style-menswear.webp" alt="Menswear"><div class="look-label"><small>Menswear</small><h3>Modern</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">The work compounds</span>
+        <h2>Every design adds to your story.</h2>
+      </div>
+      <p>As the designer works in Spindle, the same structured project can become a living public design record — without rebuilding a website, re-uploading the work or rewriting the story.</p>
+    </div>
+
+    <div class="portfolio-shell reveal">
+      <aside class="profile">
+        <div>
+          <div class="avatar"></div>
+          <span class="eyebrow">Designer profile</span>
+          <h3>Anaya Studio</h3>
+          <p>Independent designer · Contemporary Indian & fusion wear</p>
+        </div>
+        <div class="profile-stats">
+          <div><b>24</b><span>Designs</span></div>
+          <div><b>6.2K</b><span>Views</span></div>
+        </div>
+      </aside>
+
+      <div class="portfolio-main">
+        <div class="portfolio-top">
+          <div><span class="eyebrow">Published work</span><h3>Design archive</h3></div>
+          <span>Idea → evolution → feasibility → final design</span>
+        </div>
+        <div class="portfolio-grid">
+          <div class="p-card"><img src="assets/style-soft-set.webp" alt=""><h4>Mist Sage Set</h4><p>Feasibility checked · Published</p></div>
+          <div class="p-card"><img src="assets/fabric-to-gown.webp" alt=""><h4>Festive Transformation</h4><p>Production ready · Published</p></div>
+          <div class="p-card"><img src="assets/style-peach.webp" alt=""><h4>Peach Everyday</h4><p>Material optimized · Published</p></div>
+          <div class="p-card"><img src="assets/style-menswear.webp" alt=""><h4>Modern Menswear</h4><p>Construction checked · Published</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="auto-note">The portfolio is not another feature to maintain. It is the public consequence of doing the work inside Spindle.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container made-grid">
+    <div class="made-copy reveal">
+      <span class="eyebrow">Beyond the screen</span>
+      <h2>Ideas become something you can actually make.</h2>
+      <p>The final proof of Spindle is not another generated image. It is a design that has survived the questions that matter: material, construction, equipment, cost and production reality.</p>
+      <div class="closing-line">The designer creates. Spindle helps make the design possible.</div>
+      <a class="btn primary" href="#top" style="margin-top:26px">Start with an idea →</a>
+    </div>
+    <div class="made-photo reveal">
+      <img src="assets/made-real-world.webp" alt="Designer presenting a completed production-ready garment">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span>Spindle — AI-Powered Design-to-Production Platform</span>
+    <span>For independent designers & home boutiques</span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
