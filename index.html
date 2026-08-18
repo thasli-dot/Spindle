@@ -57,7 +57,7 @@
     .hero-image{position:absolute;inset:0 0 0 40%;background:
       linear-gradient(90deg,var(--bg) 0%,rgba(16,15,14,.97) 11%,rgba(16,15,14,.4) 47%,transparent 70%),
       linear-gradient(0deg,var(--bg) 0%,transparent 26%),
-      url("assets/hero-material-world.webp") center/cover no-repeat}
+      url("hero-material-world.webp") center/cover no-repeat}
     .hero-image::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 35%,rgba(211,173,88,.12),transparent 34%)}
     .hero-copy{position:relative;z-index:2;max-width:650px}
     .hero h1{font-size:clamp(58px,7.8vw,98px);line-height:.91;letter-spacing:-.035em;margin:16px 0 24px}
@@ -94,6 +94,7 @@
 
     /* SPARK / JOURNEY */
     .spark-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+    .spark-visuals{display:grid;grid-template-rows:1.15fr .85fr;gap:14px;min-height:650px}
     .photo-card{overflow:hidden;border-radius:20px;box-shadow:var(--shadow);background:#ddd}
     .photo-card img{height:100%;object-fit:cover}
     .spark-copy{padding:10px 0 8px}
@@ -101,9 +102,8 @@
     .input-pills span{border:1px solid #cbbda8;border-radius:999px;padding:8px 13px;font-size:11px;background:#f9f5ee}
     .mini-story{border-left:2px solid var(--gold2);padding-left:18px;color:#5f574d}
     .mini-story strong{color:#1a1714}
-    .transform-card{margin-top:22px;display:grid;grid-template-columns:1fr 54px 1fr;align-items:center;background:#fff;border:1px solid #ddd2c2;padding:14px;border-radius:18px}
-    .transform-card img{border-radius:12px;height:210px;object-fit:cover}
-    .transform-arrow{text-align:center;font-size:30px;color:#9a7124}
+    .transform-card{margin-top:22px;background:#fff;border:1px solid #ddd2c2;padding:14px;border-radius:18px}
+    .transform-card img{border-radius:12px;height:auto;max-height:430px;object-fit:contain;background:#f5eee5}
     .small-note{font-size:11px;color:#73695e;margin-top:12px}
 
     /* AI WORKFLOW */
@@ -141,6 +141,8 @@
 
     /* VARIETY */
     .variety-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+    .breadth-feature{overflow:hidden;border:1px solid #d9cebf;background:#e9dfd2;box-shadow:var(--shadow)}
+    .breadth-feature img{width:100%;height:auto;object-fit:contain}
     .look{position:relative;height:380px;overflow:hidden;background:#ddd}
     .look img{width:100%;height:100%;object-fit:cover;transition:.5s}
     .look:hover img{transform:scale(1.035)}
@@ -164,9 +166,9 @@
     .portfolio-top{display:flex;align-items:end;justify-content:space-between;margin-bottom:14px}
     .portfolio-top h3{font-size:32px;margin:0}
     .portfolio-top span{font-size:11px;color:#766c60}
-    .portfolio-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
     .p-card{background:white;border:1px solid #e2d8cb;padding:8px}
-    .p-card img{height:210px;object-fit:cover}
+    .p-card img{height:360px;object-fit:cover;object-position:center 22%}
     .p-card h4{font-size:12px;margin:8px 0 2px}
     .p-card p{font-size:10px;color:#786f64;margin:0}
     .auto-note{margin-top:20px;text-align:center;font-size:12px;color:#6a6156}
@@ -208,12 +210,10 @@
       .step{min-width:78vw;scroll-snap-align:start}
       .step::after{display:none!important}
       .spark-grid{grid-template-columns:1fr}
-      .transform-card{grid-template-columns:1fr}
-      .transform-arrow{transform:rotate(90deg)}
       .variety-grid{display:flex;overflow-x:auto}
       .look{min-width:73vw}
       .portfolio-grid{grid-template-columns:1fr 1fr}
-      .p-card img{height:190px}
+      .p-card img{height:260px}
       .prod-cards{grid-template-columns:1fr}
       footer .container{display:block;text-align:center}
       footer span{display:block;margin:5px}
@@ -373,8 +373,9 @@
     </div>
 
     <div class="spark-grid">
-      <div class="photo-card reveal">
-        <img src="assets/start-anywhere.webp" alt="Fashion moodboard with fabrics, sketches and reference images">
+      <div class="spark-visuals reveal">
+        <div class="photo-card"><img src="designer-spark.webp" alt="Independent fashion designer developing an idea with fabric, references and sketches"></div>
+        <div class="photo-card"><img src="start-anywhere.webp" alt="Fashion moodboard with fabrics, sketches and reference images"></div>
       </div>
       <div class="spark-copy reveal">
         <span class="eyebrow">One example, not the limit</span>
@@ -385,9 +386,7 @@
         </div>
         <div class="mini-story"><strong>A design journey in practice:</strong> a designer photographs an iridescent fabric and asks for a premium asymmetric silhouette. The design is generated, understood as a garment, checked, refined and prepared for production.</div>
         <div class="transform-card">
-          <img src="assets/fabric-to-gown.webp" style="object-position:left center" alt="Iridescent fabric inspiration">
-          <div class="transform-arrow">→</div>
-          <img src="assets/fabric-to-gown.webp" style="object-position:right center" alt="Finished asymmetric garment from fabric inspiration">
+          <img src="fabric-to-gown.webp" alt="Iridescent fabric transformed into a finished asymmetric garment">
         </div>
         <p class="small-note">The transformation is only the first visible moment. Spindle keeps going after the image is generated.</p>
       </div>
@@ -407,7 +406,7 @@
 
     <div class="intel-grid">
       <div class="laptop-visual reveal">
-        <img src="assets/spindle-ai-workflow.webp" alt="Designer using Spindle AI design workflow">
+        <img src="spindle-laptop-workflow.png" alt="Independent designer exploring garment directions and feasibility in Spindle">
       </div>
       <div class="intel-stack reveal">
         <div class="intel-card"><small>01 · Understand</small><h3>Design intent becomes structure.</h3><p>Silhouette, fabric, embellishment, construction and constraints are captured as a garment the system can reason about.</p><div class="state-line"></div></div>
@@ -430,7 +429,7 @@
 
     <div class="feas-grid">
       <div class="feas-image reveal">
-        <img src="assets/feasibility-check.webp" alt="AI-assisted feasibility comparison between original and improved casual garment design">
+        <img src="feasibility-check.webp" alt="AI-assisted feasibility comparison between original and improved casual garment design">
       </div>
       <div class="reveal">
         <div class="checks">
@@ -457,7 +456,7 @@
 
     <div class="prod-grid">
       <div class="prod-image reveal">
-        <img src="assets/production-planning.webp" alt="Fashion production planning with fabrics, patterns and materials">
+        <img src="production-planning.webp" alt="Fashion production planning with fabrics, patterns and materials">
       </div>
       <div class="prod-cards reveal">
         <div class="prod-card"><span>◫</span><h3>Fabric & quantity</h3><p>Structured requirements rather than a vague “use around a few metres.”</p></div>
@@ -478,10 +477,8 @@
       </div>
       <p>Explore any aesthetic, silhouette or garment — beginning with a prompt, fabric, image, sketch or reference from anywhere. Spindle adapts the path to each designer's creative direction.</p>
     </div>
-    <div class="variety-grid" style="grid-template-columns:repeat(3,1fr)">
-      <div class="look reveal"><img src="assets/style-soft-set.webp" alt="Soft contemporary set"><div class="look-label"><small>Contemporary</small><h3>Soft set</h3></div></div>
-      <div class="look reveal"><img src="assets/style-peach.webp" alt="Peach casual wear"><div class="look-label"><small>Casual</small><h3>Everyday</h3></div></div>
-      <div class="look reveal"><img src="assets/style-menswear.webp" alt="Menswear"><div class="look-label"><small>Menswear</small><h3>Modern</h3></div></div>
+    <div class="breadth-feature reveal">
+      <img src="design-breadth-collection.png" alt="A varied Spindle-designed collection across menswear, Indo-western, casual and contemporary fashion">
     </div>
   </div>
 </section>
@@ -516,10 +513,8 @@
           <span>Idea → evolution → feasibility → final design</span>
         </div>
         <div class="portfolio-grid">
-          <div class="p-card"><img src="assets/style-soft-set.webp" alt=""><h4>Mist Sage Set</h4><p>Feasibility checked · Published</p></div>
-          <div class="p-card"><img src="assets/fabric-to-gown.webp" alt=""><h4>Festive Transformation</h4><p>Production ready · Published</p></div>
-          <div class="p-card"><img src="assets/style-peach.webp" alt=""><h4>Peach Everyday</h4><p>Material optimized · Published</p></div>
-          <div class="p-card"><img src="assets/style-menswear.webp" alt=""><h4>Modern Menswear</h4><p>Construction checked · Published</p></div>
+          <div class="p-card"><img src="purple-coord-set.png" alt="Purple and lilac contemporary co-ord set"><h4>Lilac Contour Co-ord</h4><p>Material optimized · Production ready</p></div>
+          <div class="p-card"><img src="neon-glow-design.png" alt="Neon-effect festive velvet design"><h4>Neon Geometry</h4><p>Feasibility refined · Published</p></div>
         </div>
       </div>
     </div>
@@ -531,13 +526,13 @@
   <div class="container made-grid">
     <div class="made-copy reveal">
       <span class="eyebrow">Beyond the screen</span>
-      <h2>Ideas become something you can actually make.</h2>
+      <h2>Where creative vision becomes production-ready reality.</h2>
       <p>The final proof of Spindle is not another generated image. It is a design that has survived the questions that matter: material, construction, equipment, cost and production reality.</p>
-      <div class="closing-line">The designer creates. Spindle helps make the design possible.</div>
+      <div class="closing-line">The vision is yours. Spindle gives it a path into the real world.</div>
       <a class="btn primary" href="#top" style="margin-top:26px">Start with an idea →</a>
     </div>
     <div class="made-photo reveal">
-      <img src="assets/made-real-world.webp" alt="Designer presenting a completed production-ready garment">
+      <img src="made-real-world.webp" alt="Designer presenting a completed production-ready garment">
     </div>
   </div>
 </section>
